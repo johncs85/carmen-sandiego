@@ -67,10 +67,10 @@ SELECT name, countrycode
 FROM city
 WHERE countrycode IN (SELECT code FROM country WHERE continent = 'South America')
   AND name ILIKE 'Serr%';
--- Answer: Serrania
+-- Answer: Serra | countrycode: BRA
 SELECT name
 FROM country
-WHERE code = (SELECT countrycode FROM city WHERE name = 'Serrania');
+WHERE code = (SELECT countrycode FROM city WHERE name = 'Serra');
 -- Answer: Brazil
 
 -- Clue #6: We're close! Our South American agent says she just got a taxi at the airport, and is headed towards the capital! Look up the country's capital, and get there pronto! Send us the name of where you're headed and we'll follow right behind you!
@@ -100,5 +100,5 @@ WHERE population BETWEEN 90000 AND 95000
 ORDER BY population;
 
 -- Closest match: Santa Monica (population 91084)
--- When Carmen adds 1 → 91085
+-- When Carmen adds 1 to 91084 population → 91085
 -- Final Answer: Santa Monica, United States
